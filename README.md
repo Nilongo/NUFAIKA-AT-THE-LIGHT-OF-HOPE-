@@ -12,9 +12,7 @@ Help us build a digital platform that turns knowledge into opportunity.
 PROJECT INTRODUCTION  |  FUNDING  |  STRATEGIC PARTNERSHIPS
 
  1. About NUFAIKA
-NUFAIKA by THE LIGHT OF HOPE is an emerging digital platform designed to connect people with knowledge, books, learning resources, entrepreneurship, marketplace opportunities and digital services.
-
-NUFAIKA is being developed as an accessible digital hub that brings useful information, learning, books and economic opportunities together in one place.
+NUFAIKA by THE LIGHT OF HOPE is an emerging digital platform designed to connect people with knowledge, books, learning resources, entrepreneurship, marketplace opportunities and digital services.NUFAIKA is being developed as an accessible digital hub that brings useful information, learning, books and economic opportunities together in one place.
 Our vision is to help individuals discover knowledge, develop skills, access resources and take practical steps toward personal and economic growth.
 Our Core Areas
 Knowledge & Advice: Helpful content, guides and practical advice intended to support learning, problem-solving and personal development.
