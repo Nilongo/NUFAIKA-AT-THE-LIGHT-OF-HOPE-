@@ -155,6 +155,11 @@ a.btn,button.btn{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXX2FFLJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <header><div class="w"><nav><div class="logo">THE LIGHT <b>OF HOPE</b></div>
 <div class="l"><a href="#ushauri" data-i="n1"></a><a href="#tatua" data-i="n2"></a><a href="#vitabu" data-i="n3"></a><a href="#soko" id="nvs"></a><a href="#matangazo" id="nva"></a><a href="#support" id="nvp"></a><a href="#wakala" data-i="n4"></a><a href="#msaidizi" data-i="n5"></a><a href="#mawasiliano" data-i="n6"></a><a href="#blogu" data-i="n7"></a><a href="#admin" id="navadm" hidden>Admin</a></div>
 <button class="lg" id="lg" type="button">EN</button></nav></div></header>
