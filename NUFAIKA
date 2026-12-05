@@ -277,8 +277,19 @@ inc:["Pesa unayopokea kwa mwezi (TSh)","Monthly money you receive (TSh)"],
 tK:["Maktaba ya Vitabu","Book Library"],sK:["Weka vitabu kikapuni, kisha lipa na uagize. Mnunuzi wa moja kwa moja anapata punguzo la 10%.","Add books to your cart, then pay and order. Direct buyers get 10% off."],
 srch:["Tafuta kitabu…","Search books…"],all:["Lugha zote","All languages"],add:["Weka Kikapuni","Add to Cart"],
 tC:["Kikapu Chako","Your Cart"],empty:["Kikapu ni tupu.","Your cart is empty."],sum:["Jumla ndogo","Subtotal"],disc:["Punguzo (10%)","Discount (10%)"],tot:["Jumla","Total"],rm:["Ondoa","Remove"],viaag:["Unanunua kupitia wakala: ","Buying through agent: "],
-nm:["Jina lako","Your name"],ph:["WhatsApp / simu","WhatsApp / phone"],ct:["Nchi","Country"],place:["Weka Oda","Place Order"],
-p1:["Halotel Lipa Namba (ROMANUS SHOP)","Halotel Lipa Namba (ROMANUS SHOP)"],p2:["CRDB / NMB (benki)","CRDB / NMB (bank)"],p3:["Kimataifa (omba maelekezo)","International (ask for options)"],
+nm:["Jina lako","Your name"],ph:["WhatsApp / simu"]
+  <!-- Payment methods -->
+  <div style="text-align:center; margin-top:40px;">
+    <p style="font-size:13px;color:var(--text-dim);margin-bottom:16px;font-family:var(--font-m);letter-spacing:0.1em;text-transform:uppercase;">Njia za Malipo</p>
+    <div class="pay-methods">
+      <div class="pay-pill">🏦 NMB <strong>23210067492</strong></div>
+      <div class="pay-pill">🏦 CRDB <strong>0152551612600</strong></div>
+      <div class="pay-pill">📱 HaloPesa <strong>23414667</strong></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-dim);margin-top:16px;">Jina: <strong style="color:var(--gold)">Romanus Nilongo</strong> · Tuma screenshot baada ya kulipa</p>
+    <a href="https://wa.me/255750860068" target="_blank" class="wa-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"
+ (bank)"],p3:["Kimataifa (omba maelekezo)","International (ask for options)"],
 ordok:["Oda yako imewekwa. Namba ya oda: ","Your order is placed. Order number: "],ordhow:["Lipa kisha tuma uthibitisho kwa WhatsApp, nawe utapata link ya kitabu moja kwa moja.","Pay, then send proof on WhatsApp and your book link will be sent to you directly."],wasend:["Tuma Oda kwa WhatsApp","Send Order on WhatsApp"],need:["Jaza jina na simu.","Please fill your name and phone."],
 tG:["Mfumo wa Wakala","Agent System"],sG:["Uza vitabu upate 30% ya kila mauzo. Omba, uwashwe, kisha shiriki link yako.","Sell books and earn 30% of each sale. Apply, get activated, then share your link."],
 free:["Kujiunga ni bure kabisa!!","Joining is completely free!!"],tU:["Jinsi ya Kutumia Mfumo","How to Use the System"],u1:["1. Soma ushauri|Chagua kitabu unachohitaji","1. Read the advice|Pick the book you need"],u2:["2. Weka oda|Kikapuni, kisha jaza jina na simu","2. Place your order|Cart, then name and phone"],u3:["3. Lipa|Halotel Lipa Namba au benki","3. Pay|Halotel Lipa Namba or bank"],u4:["4. Pata link|Link ya kitabu inakufikia WhatsApp","4. Get your link|Your book link arrives on WhatsApp"],u5:["5. Wakala|Omba, pata Agent ID na link, shiriki, upate 30%","5. Agents|Apply, get your Agent ID and link, share, earn 30%"],
