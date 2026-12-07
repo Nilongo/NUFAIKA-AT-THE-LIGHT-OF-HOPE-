@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12284a"><title>NUFAIKA Admin Dashboard</title>
+<style>
+:root{--navy:#12284a;--gold:#b7791f;--bg:#f7f5ef;--card:#fff;--ink:#201e19;--mut:#6b655a;--line:#e6dfd0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px}header .w,main{max-width:1050px;margin:auto}header a{color:#ffe0a1;text-decoration:none}
+main{padding:22px 16px}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:0 0 12px}.muted{color:var(--mut);font-size:14px}
+input,button{font:inherit;border-radius:9px;padding:12px;border:1px solid var(--line)}input{display:block;width:100%;margin:8px 0;background:#fff;color:#222}
+button{background:var(--gold);color:#1d1b16;border:0;font-weight:700;cursor:pointer}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{display:block;font-size:26px;color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap}
+.tabs button.active{background:var(--navy);color:#fff}
+.item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item:first-child{border-top:0}
+.hidden{display:none!important}.notice{padding:12px;border-radius:9px;background:#fff5dd;margin:10px 0}.error{background:#fff0ef;color:#8d2119}
+@media(max-width:560px){main{padding:14px 12px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="row"><div><strong>NUFAIKA · THE LIGHT OF HOPE</strong><div class="muted" style="color:#d7dceb">Secure administrator area</div></div><a href="./">← Main website</a></div></div></header>
+<main>
+<section id="login" class="panel">
+<h1>Admin Dashboard</h1><p class="muted">Ingia kwa akaunti yako ya Firebase Admin. Only an account whose UID is listed under admins with value true can continue.</p>
+<label>Email<input id="email" type="email" autocomplete="username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password"></label>
+<button id="signin">Sign in / Ingia</button><p id="loginmsg" class="muted" role="status"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="row"><div><h1>NUFAIKA Admin Dashboard</h1><div id="who" class="muted"></div></div><button id="signout" class="secondary">Sign out</button></div><div id="status" class="notice">Connected. Loading records…</div></div>
+<div class="grid" id="stats"></div>
+<div class="panel"><div class="tabs" id="tabs">
+<button data-tab="orders" class="active">Orders</button><button data-tab="agents">Agents</button><button data-tab="books">Books</button><button data-tab="ledger">Commissions / Ledger</button><button data-tab="messages">Messages</button>
+</div><div id="records" class="muted">Loading…</div></div>
+</section>
+</main>
+<script src="config.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getDatabase,ref,get} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+const app=initializeApp(FB_CONFIG),auth=getAuth(app),db=getDatabase(app);
+const $=id=>document.getElementById(id);let data={},active="orders";
+$("email").value=ADMIN_EMAIL||"";
+function safe(v){return String(v==null?"—":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadNode(node){const s=await get(ref(db,node));return s.exists()?(s.val()||{}):{};}
+function entries(node){const v=data[node]||{};return Object.entries(v).map(([id,x])=>({id,...(x&&typeof x==="object"?x:{value:x})}));}
+async function enter(user){
+ const a=await get(ref(db,"admins/"+user.uid));
+ if(a.val()!==true){await signOut(auth);throw new Error("Akaunti hii haina ruhusa ya Admin. Hakikisha UID yake ipo kwenye admins na value ni true.");}
+ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("who").textContent=user.email||user.uid;
+ $("status").textContent="Admin verified. Loading database records…";
+ const names=["orders","agents","books","ledger","messages"];
+ const results=await Promise.all(names.map(loadNode));names.forEach((n,i)=>data[n]=results[i]);
+ $("stats").innerHTML=[["orders","Orders"],["agents","Agents"],["books","Books"],["ledger","Ledger"],["messages","Messages"]].map(([k,l])=>'<div class="stat"><b>'+entries(k).length+'</b>'+l+'</div>').join("");
+ render();$("status").textContent="Admin verified · Database read completed.";
+}
+function render(){const rows=entries(active);$("records").innerHTML=rows.length?rows.map(x=>'<div class="item"><strong>'+safe(x.id)+'</strong><div class="muted">'+safe(JSON.stringify(x))+'</div></div>').join(""):"No records found in "+active+".";}
+function showError(e){$("loginmsg").textContent=(e&&e.code?e.code+": ":"")+((e&&e.message)||"Unable to sign in");}
+$("signin").addEventListener("click",async()=>{$("signin").disabled=true;$("loginmsg").textContent="Signing in…";try{const c=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await enter(c.user);}catch(e){showError(e);}finally{$("signin").disabled=false;}});
+$("signout").addEventListener("click",()=>signOut(auth));
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;active=b.dataset.tab;$("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render();});
+onAuthStateChanged(auth,async user=>{if(!user)return;try{await enter(user);}catch(e){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");showError(e);}});
+</script>
+</body></html>
