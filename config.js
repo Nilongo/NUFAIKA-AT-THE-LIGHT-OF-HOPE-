@@ -1,5 +1,7 @@
-/* NUFAIKA Firebase Web App configuration.
-   Public client configuration only; never place service-account keys or passwords here. */
+/* NUFAIKA BY THE LIGHT OF HOPE
+   Firebase Web Configuration
+*/
+
 var FB_CONFIG = {
   apiKey: "AIzaSyDNsoeEmSOsff4-iDbLjchvgAZZhKlKVI8",
   authDomain: "nufaika-at-the-light-of-e23e7.firebaseapp.com",
@@ -10,7 +12,17 @@ var FB_CONFIG = {
   appId: "1:548511931893:web:9762c27cf9ee4f452a94bc",
   measurementId: "G-JLF0VKMCMG"
 };
-var APPCHECK_SITE_KEY = ""; // Optional: configure App Check first, then add the reCAPTCHA v3 site key.
-var ADMIN_EMAIL = "romanusnillongo21@gmail.com"; // Replace with the admin account email before deployment.
+
+/* WEB APP CHECK
+   Site key previously retrieved for NUFAIKA Web.
+   Confirm it matches the registered Firebase Web App.
+*/
+
+var APPCHECK_SITE_KEY =
+  "6LeWHRguAAAAAHD_0XQ1uQIKqd9hcd2ho5hampPh";
+
+var ADMIN_EMAIL = "romanusnillongo21@gmail.com";
+
 var AI_MODEL = "gemini-3.8-flash";
+
 var FB_VER = "12.6.0";
