@@ -1,69 +1,204 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12284a"><title>NUFAIKA Admin Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUFAIKA Admin Dashboard</title>
 <style>
-:root{--navy:#12284a;--gold:#b7791f;--bg:#f7f5ef;--card:#fff;--ink:#201e19;--mut:#6b655a;--line:#e6dfd0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
-header{background:var(--navy);color:#fff;padding:18px 16px}header .w,main{max-width:1050px;margin:auto}header a{color:#ffe0a1;text-decoration:none}
-main{padding:22px 16px}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:0 0 12px}.muted{color:var(--mut);font-size:14px}
-input,button{font:inherit;border-radius:9px;padding:12px;border:1px solid var(--line)}input{display:block;width:100%;margin:8px 0;background:#fff;color:#222}
-button{background:var(--gold);color:#1d1b16;border:0;font-weight:700;cursor:pointer}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{display:block;font-size:26px;color:var(--gold)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap}
-.tabs button.active{background:var(--navy);color:#fff}
-.item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item:first-child{border-top:0}
-.hidden{display:none!important}.notice{padding:12px;border-radius:9px;background:#fff5dd;margin:10px 0}.error{background:#fff0ef;color:#8d2119}
-@media(max-width:560px){main{padding:14px 12px}.panel{padding:14px}}
+:root{--navy:#10243a;--gold:#e2b44b;--bg:#f3f6fa;--ink:#172536;--muted:#657487;--line:#e3e9f0;--white:#fff;--green:#16845b;--red:#b33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:var(--navy);color:white;padding:18px 16px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1200px;margin:auto;padding:16px}header .wrap{padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.5px}.sub{font-size:12px;color:#d6e0ea}
+a{color:#145da0}button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}button.secondary{background:#e9eef4;color:var(--ink)}button.gold{background:var(--gold);color:#172536}button.danger{background:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.panel,.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #10243a08}
+h1{font-size:25px;margin:6px 0 14px}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:9px;background:white;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat strong{display:block;font-size:26px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}.tabs button{white-space:nowrap}.tabs button.active{background:var(--gold);color:var(--navy)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}
+.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item strong{display:block;overflow-wrap:anywhere}.pill{display:inline-block;background:#edf2f7;border-radius:20px;padding:3px 8px;font-size:11px;margin:4px 4px 0 0}
+.notice{padding:11px 13px;border-radius:9px;background:#fff7df;color:#6d5312;margin:10px 0}.success{background:#e8f6ef;color:#176444}.error{background:#fff0f0;color:#9d2929}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{color:var(--muted)}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:760px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style>
 </head>
 <body>
-<header><div class="w"><div class="row"><div><strong>NUFAIKA · THE LIGHT OF HOPE</strong><div class="muted" style="color:#d7dceb">Secure administrator area</div></div><a href="./">← Main website</a></div></div></header>
-<main>
-<section id="login" class="panel">
-<h1>Admin Dashboard</h1><p class="muted">Ingia kwa akaunti yako ya Firebase Admin. Only an account whose UID is listed under admins with value true can continue.</p>
-<label>Email<input id="email" type="email" autocomplete="username"></label>
-<label>Password<input id="password" type="password" autocomplete="current-password"></label>
-<button id="signin">Sign in / Ingia</button><p id="loginmsg" class="muted" role="status"></p>
+<header><div class="wrap"><div><div class="brand">NUFAIKA · THE LIGHT OF HOPE</div><div class="sub">Secure administrator area</div></div><div class="row" style="flex:0 1 auto"><a href="./" style="color:white">← Main website</a><button id="signOutBtn" class="secondary hidden">Sign out</button></div></div></header>
+<main class="wrap">
+<section id="loginPanel" class="panel" style="max-width:480px;margin:28px auto">
+<h1>NUFAIKA Admin Dashboard</h1><p class="muted">Ingia kwa akaunti ya Firebase ambayo UID yake imeongezwa kwenye <b>admins</b>.</p>
+<div id="loginMessage" class="notice hidden"></div>
+<form id="loginForm">
+<label>Email</label><input id="email" type="email" autocomplete="username" required>
+<label>Password</label><input id="password" type="password" autocomplete="current-password" required>
+<p><button type="submit" id="loginBtn">Sign in / Ingia</button></p>
+</form>
+<p class="small muted">Only approved administrator accounts can access this dashboard.</p>
 </section>
 <section id="dashboard" class="hidden">
-<div class="panel"><div class="row"><div><h1>NUFAIKA Admin Dashboard</h1><div id="who" class="muted"></div></div><button id="signout" class="secondary">Sign out</button></div><div id="status" class="notice">Connected. Loading records…</div></div>
-<div class="grid" id="stats"></div>
-<div class="panel"><div class="tabs" id="tabs">
-<button data-tab="orders" class="active">Orders</button><button data-tab="agents">Agents</button><button data-tab="books">Books</button><button data-tab="ledger">Commissions / Ledger</button><button data-tab="messages">Messages</button>
-</div><div id="records" class="muted">Loading…</div></div>
+<div class="row" style="justify-content:space-between"><div><h1>NUFAIKA Admin Dashboard</h1><div id="adminEmail" class="muted"></div></div><button id="refreshBtn" class="secondary">Refresh data</button></div>
+<div id="status" class="notice">Checking administrator access…</div>
+<div class="grid">
+<div class="stat"><strong id="countOrders">0</strong><span>Orders</span></div>
+<div class="stat"><strong id="countAgents">0</strong><span>Agents</span></div>
+<div class="stat"><strong id="countBooks">0</strong><span>Books</span></div>
+<div class="stat"><strong id="countMessages">0</strong><span>Messages / Requests</span></div>
+</div>
+<nav class="tabs" id="tabs">
+<button data-tab="overview" class="active">Overview</button><button data-tab="books">Books</button><button data-tab="orders">Orders</button><button data-tab="agents">Agents</button><button data-tab="messages">Messages</button><button data-tab="market">Market</button><button data-tab="ads">Ads</button>
+</nav>
+<section id="tab-overview" class="panel">
+<h2>System overview</h2><p class="muted">Muhtasari wa taarifa zilizopo kwenye Realtime Database. Idadi ya sifuri inamaanisha hakuna rekodi iliyopatikana kwenye njia zilizokaguliwa.</p>
+<div id="overviewDetails" class="small"></div>
+</section>
+<section id="tab-books" class="panel hidden">
+<h2>Books management</h2><p class="muted">Ongeza kitabu au hariri kitabu kilichopo. Mabadiliko yataandikwa kwenye <code>catalog</code> na kiungo chake kwenye <code>books</code>.</p>
+<div class="two">
+<div>
+<form id="bookForm">
+<input id="bookKey" type="hidden">
+<label>Book ID (mfano: kitabu-1)</label><input id="bookId" required>
+<label>Title / Jina la kitabu</label><input id="bookTitle" required>
+<label>Description / Maelezo</label><textarea id="bookDescription" rows="3"></textarea>
+<label>Price (TSh)</label><input id="bookPrice" type="number" min="0" step="1">
+<label>Category</label><input id="bookCategory">
+<label>Purchase / Download URL</label><input id="bookUrl" type="url" placeholder="https://...">
+<label>Language</label><input id="bookLanguage" placeholder="Swahili / English">
+<div class="row" style="margin-top:12px"><button type="submit">Save book</button><button type="button" class="secondary" id="clearBook">Clear</button></div>
+</form>
+</div>
+<div><h2>Existing books</h2><div id="booksList" class="muted">Loading…</div></div>
+</div>
+</section>
+<section id="tab-orders" class="panel hidden"><h2>Orders</h2><div id="ordersList" class="muted">Loading…</div></section>
+<section id="tab-agents" class="panel hidden"><h2>Agents</h2><div id="agentsList" class="muted">Loading…</div></section>
+<section id="tab-messages" class="panel hidden"><h2>Messages and requests</h2><div id="messagesList" class="muted">Loading…</div></section>
+<section id="tab-market" class="panel hidden"><h2>Marketplace</h2><div id="marketList" class="muted">Loading…</div></section>
+<section id="tab-ads" class="panel hidden"><h2>Advertisement requests / live ads</h2><div id="adsList" class="muted">Loading…</div></section>
 </section>
 </main>
-<script src="config.js"></script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import {getDatabase,ref,get} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
-const app=initializeApp(FB_CONFIG),auth=getAuth(app),db=getDatabase(app);
-const $=id=>document.getElementById(id);let data={},active="orders";
-$("email").value=ADMIN_EMAIL||"";
-function safe(v){return String(v==null?"—":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function loadNode(node){const s=await get(ref(db,node));return s.exists()?(s.val()||{}):{};}
-function entries(node){const v=data[node]||{};return Object.entries(v).map(([id,x])=>({id,...(x&&typeof x==="object"?x:{value:x})}));}
-async function enter(user){
- const a=await get(ref(db,"admins/"+user.uid));
- if(a.val()!==true){await signOut(auth);throw new Error("Akaunti hii haina ruhusa ya Admin. Hakikisha UID yake ipo kwenye admins na value ni true.");}
- $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("who").textContent=user.email||user.uid;
- $("status").textContent="Admin verified. Loading database records…";
- const names=["orders","agents","books","ledger","messages"];
- const results=await Promise.all(names.map(loadNode));names.forEach((n,i)=>data[n]=results[i]);
- $("stats").innerHTML=[["orders","Orders"],["agents","Agents"],["books","Books"],["ledger","Ledger"],["messages","Messages"]].map(([k,l])=>'<div class="stat"><b>'+entries(k).length+'</b>'+l+'</div>').join("");
- render();$("status").textContent="Admin verified · Database read completed.";
+<footer>NUFAIKA by THE LIGHT OF HOPE · Administrator access is restricted.</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="./config.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const loginPanel=$("loginPanel"), dashboard=$("dashboard"), loginMessage=$("loginMessage");
+let auth=null, db=null, currentUser=null, loaded={};
+function message(el,text,type){el.textContent=text;el.className="notice "+(type||"");el.classList.remove("hidden")}
+function showLogin(text,type){loginPanel.classList.remove("hidden");dashboard.classList.add("hidden");if(text)message(loginMessage,text,type);else loginMessage.classList.add("hidden")}
+function showDashboard(){loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");$("signOutBtn").classList.remove("hidden")}
+function safe(v){if(v===null||v===undefined)return "";if(typeof v==="object")return JSON.stringify(v);return String(v)}
+function esc(s){return safe(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function flatten(node){const out=[];if(!node||typeof node!=="object")return out;Object.entries(node).forEach(([owner,val])=>{if(val&&typeof val==="object"){if(val.m&&typeof val.m==="object"){Object.entries(val.m).forEach(([id,rec])=>out.push({owner,id,data:rec||{}}))}else{Object.entries(val).forEach(([id,rec])=>{if(rec&&typeof rec==="object")out.push({owner,id,data:rec})})}}});return out}
+async function read(path){const snap=await db.ref(path).once("value");return snap.val()}
+async function write(path,value){await db.ref(path).set(value)}
+async function verify(user){
+  const adminValue=await read("admins/"+user.uid);
+  if(adminValue!==true){await auth.signOut();throw new Error("Akaunti hii haina ruhusa ya Admin. Hakikisha admins/"+user.uid+" ina Boolean true.")}
+  currentUser=user; $("adminEmail").textContent=user.email||user.uid;
+  showDashboard();message($("status"),"Admin verified · Database connection successful.","success");
+  await loadAll();
 }
-function render(){const rows=entries(active);$("records").innerHTML=rows.length?rows.map(x=>'<div class="item"><strong>'+safe(x.id)+'</strong><div class="muted">'+safe(JSON.stringify(x))+'</div></div>').join(""):"No records found in "+active+".";}
-function showError(e){$("loginmsg").textContent=(e&&e.code?e.code+": ":"")+((e&&e.message)||"Unable to sign in");}
-$("signin").addEventListener("click",async()=>{$("signin").disabled=true;$("loginmsg").textContent="Signing in…";try{const c=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await enter(c.user);}catch(e){showError(e);}finally{$("signin").disabled=false;}});
-$("signout").addEventListener("click",()=>signOut(auth));
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;active=b.dataset.tab;$("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render();});
-onAuthStateChanged(auth,async user=>{if(!user)return;try{await enter(user);}catch(e){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");showError(e);}});
+async function loadAll(){
+  message($("status"),"Inasoma taarifa za database…");
+  try{
+    const names=["catalog","books","orders","agents","messages","market","adreq","adslive","ledger","listings","sales","sellerLedger"];
+    const vals=await Promise.all(names.map(read));
+    names.forEach((n,i)=>loaded[n]=vals[i]||{});
+    const catalog=loaded.catalog||{}, books=loaded.books||{};
+    const bookCount=Math.max(Object.keys(catalog).length,Object.keys(books).length);
+    const orders=flatten(loaded.orders), agents=flatten(loaded.agents), msgs=flatten(loaded.messages);
+    $("countOrders").textContent=orders.length;$("countAgents").textContent=agents.length;$("countBooks").textContent=bookCount;$("countMessages").textContent=msgs.length;
+    $("overviewDetails").innerHTML=names.map(n=>`<div class="item"><b>${esc(n)}</b><span class="pill">${Object.keys(loaded[n]||{}).length} top-level entries</span></div>`).join("");
+    renderBooks();renderRecords("ordersList",orders,"order");renderRecords("agentsList",agents,"agent");renderRecords("messagesList",msgs,"message");
+    renderSimple("marketList",loaded.market);renderSimple("adsList",{adreq:loaded.adreq,adslive:loaded.adslive});
+    message($("status"),"Admin verified · Database read completed.","success");
+  }catch(e){message($("status"),"Imeshindikana kusoma baadhi ya data: "+e.message,"error")}
+}
+function renderBooks(){
+ const cat=loaded.catalog||{}, urls=loaded.books||{};
+ const ids=new Set([...Object.keys(cat),...Object.keys(urls)]);
+ if(!ids.size){$("booksList").textContent="No books found yet.";return}
+ $("booksList").innerHTML=[...ids].map(id=>{
+  const b=cat[id]||{}, url=urls[id]?.url||b.url||"";
+  return `<div class="item"><strong>${esc(b.t||b.title||id)}</strong><div class="small muted">${esc(b.l||b.description||"")}</div><span class="pill">ID: ${esc(id)}</span><span class="pill">TSh ${esc(b.p??b.price??"—")}</span><div class="row" style="margin-top:7px"><button class="secondary" data-edit-book="${esc(id)}">Edit</button><button class="danger" data-hide-book="${esc(id)}">Hide / remove</button></div></div>`
+ }).join("");
+ $("booksList").querySelectorAll("[data-edit-book]").forEach(btn=>btn.onclick=()=>editBook(btn.dataset.editBook));
+ $("booksList").querySelectorAll("[data-hide-book]").forEach(btn=>btn.onclick=()=>removeBook(btn.dataset.hideBook));
+}
+function editBook(id){
+ const b=(loaded.catalog||{})[id]||{}, u=(loaded.books||{})[id]||{};
+ $("bookKey").value=id;$("bookId").value=id;$("bookTitle").value=b.t||b.title||"";
+ $("bookDescription").value=b.l||b.description||"";$("bookPrice").value=b.p??b.price??"";
+ $("bookCategory").value=b.c||b.category||"";$("bookUrl").value=u.url||b.url||"";
+ $("bookLanguage").value=b.language||"";
+ $("bookTitle").focus();
+}
+async function removeBook(id){
+ if(!confirm("Una uhakika unataka kuondoa kitabu "+id+" kwenye catalog?"))return;
+ try{await db.ref("catalog/"+id).remove();await loadAll();alert("Kitabu kimeondolewa kwenye catalog.");}
+ catch(e){alert("Imeshindikana: "+e.message)}
+}
+function renderRecords(target,items,type){
+ const el=$(target);if(!items.length){el.textContent="No records found.";return}
+ el.innerHTML=items.map(x=>`<div class="item"><strong>${esc(x.data.title||x.data.name||x.data.subject||x.data.email||type+" record")}</strong><div class="small muted">Owner: ${esc(x.owner)} · ID: ${esc(x.id)}</div><div class="small">${esc(x.data.message||x.data.description||x.data.status||"")}</div><details><summary class="small">View record data</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px">${esc(JSON.stringify(x.data,null,2))}</pre></details></div>`).join("");
+}
+function renderSimple(target,obj){
+ const el=$(target);if(!obj||!Object.keys(obj).length){el.textContent="No records found.";return}
+ el.innerHTML=Object.entries(obj).map(([k,v])=>`<div class="item"><strong>${esc(k)}</strong><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px">${esc(JSON.stringify(v,null,2))}</pre></div>`).join("");
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginBtn").disabled=true;
+ try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}
+ catch(err){showLogin(err.message,"error")}
+ finally{$("loginBtn").disabled=false}
+});
+$("signOutBtn").onclick=()=>auth.signOut();
+$("refreshBtn").onclick=loadAll;
+$("tabs").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
+ $("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+ ["overview","books","orders","agents","messages","market","ads"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==btn.dataset.tab));
+});
+$("clearBook").onclick=()=>{$("bookForm").reset();$("bookKey").value=""};
+$("bookForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const id=$("bookId").value.trim().replace(/[.#$\[\]/]/g,"-");
+ if(!id){alert("Weka Book ID.");return}
+ const title=$("bookTitle").value.trim(), desc=$("bookDescription").value.trim();
+ const price=Number($("bookPrice").value||0), category=$("bookCategory").value.trim(), url=$("bookUrl").value.trim(), language=$("bookLanguage").value.trim();
+ const old=(loaded.catalog||{})[id]||{};
+ // Preserve the compact field names used by the current Nufaika catalog.
+ const item={...old,id,t:title,l:desc,p:price,c:category,px:price};
+ if(language)item.language=language;
+ try{
+   await write("catalog/"+id,item);
+   if(url)await write("books/"+id,{url});
+   else if((loaded.books||{})[id])await db.ref("books/"+id+"/url").remove();
+   $("bookForm").reset();$("bookKey").value="";
+   await loadAll();alert("Kitabu kimehifadhiwa.");
+ }catch(err){alert("Kitabu hakijahifadhiwa. Kagua Firebase Database Rules. "+err.message)}
+});
+function start(){
+ if(!window.firebase)throw new Error("Firebase SDK haikupakia.");
+ const cfg=(typeof FB_CONFIG!=="undefined"?FB_CONFIG:null)||window.FB_CONFIG||window.firebaseConfig||window.firebaseConfigObject;
+ if(!cfg)throw new Error("FB_CONFIG haijapatikana. Hakikisha config.js ipo na inatangaza FB_CONFIG.");
+ if(!firebase.apps.length)firebase.initializeApp(cfg);
+ auth=firebase.auth();db=firebase.database();
+ auth.onAuthStateChanged(async user=>{
+  if(!user){currentUser=null;$("signOutBtn").classList.add("hidden");showLogin();return}
+  try{await verify(user)}catch(err){showLogin(err.message,"error")}
+ });
+}
+try{start()}catch(e){showLogin(e.message,"error")}
+})();
 </script>
-</body></html>
+</body>
+</html>
