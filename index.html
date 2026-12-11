@@ -562,9 +562,23 @@ return '<div class="st"><div><b>'+(bk+mk)+'</b>'+L(["Vitu vilivyouzwa","Units so
 (function(){var ls=[].slice.call(document.querySelectorAll("nav .l a[href^='#']")),m={};ls.forEach(function(a){m[a.getAttribute("href").slice(1)]=a});if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(a){a.classList.remove("on")});var a=m[e.target.id];if(a)a.classList.add("on")}})},{rootMargin:"-40% 0px -55% 0px"});Object.keys(m).forEach(function(k){var s=document.getElementById(k);if(s)io.observe(s)})})();
 
 /* ===== MALIPO: njia za kupokea fedha + kiwango cha jukwaa ===== */
-function rt(x){return x&&x.rate!=null?x.rate:FEE}
-function payMs(){return PAYM.length?PAYM:[{l:L(T.p1),d:L(["Lipa Namba: ROMANUS SHOP","Lipa Namba: ROMANUS SHOP"])},{l:L(T.p2),d:L(["Tuandikie WhatsApp kupata namba ya akaunti.","Message us on WhatsApp for the account number."])},{l:L(T.p3),d:L(["Tuandikie WhatsApp kupata maelekezo ya malipo ya kimataifa.","Message us on WhatsApp for international payment options."])}]}
-function payBlock(col,id){var ms=payMs();return '<div class="pn" style="margin-top:12px"><strong>'+L(["Jinsi ya kulipa","How to pay"])+'</strong>'+ms.map(function(m){var u=hv(m.u);return '<p><b>'+esc(m.l)+'</b><br><span class="m">'+esc(m.d||"")+'</span>'+(u?' <a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">'+L(["Lipa sasa","Pay now"])+'</a>':'')+'</p>'}).join("")+'<p class="m">'+L(["Ukishalipa, weka namba ya muamala hapa:","After paying, enter the transaction reference here:"])+'</p><div class="row"><select id="pbm_'+id+'">'+ms.map(function(m){return '<option>'+esc(m.l)+'</option>'}).join("")+'</select><input id="pbr_'+id+'" placeholder="'+L(["Namba ya muamala","Transaction reference"])+'"></div><button class="btn" type="button" data-mk="proof" data-col="'+col+'" data-id="'+id+'">'+L(["Nimelipa","I have paid"])+'</button><p class="m" id="pbs_'+id+'"></p></div>'}
+function rt(x){return x&&x.rate!=null?x.rate:FEE}]}
+function payBlock(col,id){var ms=function payMs(){
+  return [
+    {
+      l:"HALOTEL LIPA NAMBA",
+      d:"23414667 · Jina: ROMANUS SHOP"
+    },
+    {
+      l:"NMB BANK",
+      d:"Akaunti: 23210067492 · Jina: ROMANUS ISAYA NILONGO"
+    },
+    {
+      l:"CRDB BANK",
+      d:"Akaunti: 0152551612600 · Jina: ROMANUS ISAYA NILONGO"
+    }
+  ];
+} ;<div class="pn" style="margin-top:12px"><strong>'+L(["Jinsi ya kulipa","How to pay"])+'</strong>'+ms.map(function(m){var u=hv(m.u);return '<p><b>'+esc(m.l)+'</b><br><span class="m">'+esc(m.d||"")+'</span>'+(u?' <a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">'+L(["Lipa sasa","Pay now"])+'</a>':'')+'</p>'}).join("")+'<p class="m">'+L(["Ukishalipa, weka namba ya muamala hapa:","After paying, enter the transaction reference here:"])+'</p><div class="row"><select id="pbm_'+id+'">'+ms.map(function(m){return '<option>'+esc(m.l)+'</option>'}).join("")+'</select><input id="pbr_'+id+'" placeholder="'+L(["Namba ya muamala","Transaction reference"])+'"></div><button class="btn" type="button" data-mk="proof" data-col="'+col+'" data-id="'+id+'">'+L(["Nimelipa","I have paid"])+'</button><p class="m" id="pbs_'+id+'"></p></div>'}
 function sendProof(col,id){var r=fv("pbr_"+id),m=$("pbm_"+id).value;if(!r){mkMsg("pbs_"+id,L(["Weka namba ya muamala.","Enter the transaction reference."]));return}
 var txt="Nimelipa / I paid: "+id+" · "+m+" · "+r;if(!db||!uid){window.open(waU(txt),"_blank");return}
 db.put(col+"/"+uid+"/m/"+id+"/payref",(m+" · "+r).slice(0,120)).then(function(){mkMsg("pbs_"+id,L(["Imepokelewa. Tutathibitisha na kukujulisha.","Received. We will verify it and notify you."]));window.open(waU(txt),"_blank")}).catch(function(){mkMsg("pbs_"+id,L(["Imeshindwa. Tuandikie WhatsApp.","Failed. Message us on WhatsApp."]))})}
