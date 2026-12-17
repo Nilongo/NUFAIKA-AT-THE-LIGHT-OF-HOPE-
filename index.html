@@ -528,7 +528,42 @@ else if(a==="mk_sn"&&s&&l){var f2=Math.round(l.price*s.qty*rt(l)/100);wto(l.phon
 else if(a==="mk_pay"){Promise.all(t.getAttribute("data-ids").split(",").map(function(i){return db.collection("sellerLedger").doc(i).update({status:"paid"})})).then(mkAdm)}
 else if(a==="ad_ok"&&q){Promise.all([upd("adreq",u,id,{status:"live"}),db.put("adslive/"+id,{id:id,company:q.company,title:q.title,text:q.text||"",link:q.link||"",pkg:q.pkg,img:q.img||"",ts:Date.now()})]).then(mkAdm)}
 else if(/^su_/.test(a)){suAct(a,id,u)}
-else if(a==="pm_save"){var o2={},k2=0,i2,bad=0;for(i2=0;i2<6;i2++){var lb=fv("pml_"+i2);if(!lb)continue;var u2=fv("pmu_"+i2);if(u2&&!hv(u2))bad=1;o2["m"+(++k2)]={l:lb.slice(0,60),d:fv("pmd_"+i2).slice(0,200),u:u2}}var fe=parseFloat($("pmfee").value);if(bad||isNaN(fe)||fe<0||fe>90){note(L(["Kiwango lazima kiwe 0-90 na link ianze na https://","Rate must be 0-90 and links must start with https://"]));return}Promise.all([db.put("settings/fee",fe),db.put("settings/pay",k2?o2:null)]).then(function(){FEE=fe;PAYM=Object.keys(o2).map(function(k){return o2[k]});note(L(["Imehifadhiwa","Saved"]));rCart();_mkl="";mkTr();pmAdm()})}
+
+else if(a==="pm_save"){
+var o2={},k2=0,i2,bad=0,btn=t,oldText=btn.textContent;
+for(i2=0;i2<6;i2++){
+var lb=fv("pml_"+i2);
+if(!lb)continue;
+var u2=fv("pmu_"+i2);
+if(u2&&!hv(u2))bad=1;
+o2["m"+(++k2)]={l:lb.slice(0,60),d:fv("pmd_"+i2).slice(0,200),u:u2}
+}
+var feeEl=$("pmfee"),fe=feeEl?parseFloat(feeEl.value):NaN;
+if(bad||isNaN(fe)||fe<0||fe>90){
+note(L(["Kiwango lazima kiwe 0-90 na link ianze na https://","Rate must be 0-90 and links must start with https://"]));
+return;
+}
+btn.disabled=true;
+btn.textContent=L(["Inahifadhi...","Saving..."]);
+Promise.all([
+db.put("settings/fee",fe),
+db.put("settings/pay",k2?o2:null)
+]).then(function(){
+FEE=fe;
+PAYM=Object.keys(o2).map(function(k){return o2[k]});
+rCart();
+_mkl="";
+mkTr();
+note(L(["Mipangilio ya malipo imehifadhiwa kikamilifu.","Payment settings saved successfully."]));
+}).catch(function(err){
+console.error("NUFAIKA payment settings save:",err);
+note(L(["HAIKUHIFADHIWA: ","NOT SAVED: "])+(err&&err.message?err.message:L(["Kagua ruhusa za Firebase na muunganisho.","Check Firebase permissions and connection."])));
+}).then(function(){
+btn.disabled=false;
+btn.textContent=oldText;
+});
+}
+
 else if(a==="ad_no"){upd("adreq",u,id,{status:"rejected"}).then(mkAdm)}
 else if(a==="ad_rm"){Promise.all([db.put("adslive/"+id,null),upd("adreq",u,id,{status:"removed"})]).then(mkAdm)}});
 
