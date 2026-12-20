@@ -373,9 +373,51 @@ function calc(){var s=0;Object.keys(cart).forEach(function(k){s+=byId[k].p*cart[
 function rCart(){var k=Object.keys(cart),c=calc();$("co").hidden=!k.length;
 $("cart").innerHTML=k.length?"<table>"+k.map(function(i){return "<tr><td>"+esc(byId[i].t)+" × "+cart[i]+' <a href="#vitabu" data-rm="'+i+'">('+L(T.rm)+")</a></td><td>"+tsh(byId[i].p*cart[i])+"</td></tr>"}).join("")+"<tr><td>"+L(T.sum)+"</td><td>"+tsh(c.s)+"</td></tr>"+(c.d?"<tr><td>"+L(T.disc)+"</td><td>-"+tsh(c.d)+"</td></tr>":"")+"<tr><td><strong>"+L(T.tot)+"</strong></td><td>"+tsh(c.t)+"</td></tr></table>"+(ref?'<p class="m">'+L(T.viaag)+esc(ref)+"</p>":""):L(T.empty);
 $("pay").innerHTML=payMs().map(function(m,i){return '<option value="'+i+'">'+esc(m.l)+"</option>"}).join("")}
-$("cart").addEventListener("click",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-rm");if(id){e.preventDefault();delete cart[id];rCart()}});
-$("place").addEventListener("click",function(){var n=$("cn").value.trim(),p=$("cp").value.trim();if(!n||!p){$("done").innerHTML='<div class="ok">'+L(T.need)+"</div>";return}
-var c=calc(),id="O"+Date.now().toString(36).toUpperCase(),items=Object.keys(cart).map(function(k){return{id:k,qty:cart[k]}});
+$("cart").addEventListener("click",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-rm");if(id){e.preventDefault();delete cart[id];rCart()}})
+
+$("place").addEventListener("click",function(){
+var n=$("cn").value.trim(),p=$("cp").value.trim(),btn=$("place");
+if(!n||!p){
+$("done").innerHTML='<div class="ok">'+L(T.need)+"</div>";
+return;
+}
+var c=calc(),id="O"+Date.now().toString(36).toUpperCase();
+var items=Object.keys(cart).map(function(k){return{id:k,qty:cart[k]}});
+if(!items.length){
+$("done").innerHTML='<div class="ok">Chagua kitabu kwanza.</div>';
+return;
+}
+var o={id:id,items:items,total:c.t,discount:c.d,ref:ref,
+name:n,phone:p,country:$("cc").value.trim(),
+pay:$("pay").value,payl:$("pay").selectedOptions[0].textContent,
+lang:lang,status:"pending",ts:Date.now()};
+
+if(!db||!uid){
+$("done").innerHTML='<div class="ok">Ingia au jisajili kwanza ili oda ihifadhiwe.</div>';
+return;
+}
+btn.disabled=true;
+btn.textContent="Inatuma oda...";
+
+db.put("orders/"+uid+"/m/"+id,o).then(function(){
+var msg="ORDER "+id+"\n"+
+items.map(function(i){return byId[i.id].t+" x"+i.qty}).join("\n")+
+"\nTotal: "+tsh(c.t)+"\nName: "+n+"\nPhone: "+p;
+$("done").innerHTML='<div class="ok"><strong>'+L(T.ordok)+id+
+"</strong><br>"+L(T.ordhow)+'<br><br><a class="btn" target="_blank" rel="noopener" href="'+wa(msg)+'">'+L(T.wasend)+"</a>"+
+payBlock("orders",id)+"</div>";
+cart={};
+rCart();
+}).catch(function(err){
+console.error("Order save failed:",err);
+$("done").innerHTML='<div class="ok">Oda haijahifadhiwa. Kagua intaneti au ruhusa za Firebase kisha jaribu tena.</div>';
+}).then(function(){
+btn.disabled=false;
+btn.textContent=L(["Tuma oda","Place order"]);
+});
+});
+
+ var c=calc(),id="O"+Date.now().toString(36).toUpperCase(),items=Object.keys(cart).map(function(k){return{id:k,qty:cart[k]}});
 var o={id:id,items:items,total:c.t,discount:c.d,ref:ref,name:n,phone:p,country:$("cc").value.trim(),pay:$("pay").value,payl:$("pay").selectedOptions[0].textContent,lang:lang,status:"pending",ts:Date.now()};
 saveMap("orders",id,o);
 var msg="ORDER "+id+"\n"+items.map(function(i){return byId[i.id].t+" x"+i.qty}).join("\n")+"\nTotal: "+tsh(c.t)+(ref?"\nAgent: "+ref:"")+"\nName: "+n+"\nPhone: "+p+"\nCountry: "+o.country+"\nPay: "+$("pay").selectedOptions[0].textContent;
