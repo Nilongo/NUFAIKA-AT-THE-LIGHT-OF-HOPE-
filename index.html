@@ -849,7 +849,38 @@ $("askb").addEventListener("click",function(){var q=$("qa").value.trim();if(!q)r
 function go(){smp(["You are the assistant of THE LIGHT OF HOPE, a Christian book ministry by Mwal. Romanus Isaya Nilongo. Answer in "+(lang==="sw"?"Kiswahili":"English")+", under 130 words, warm and practical, grounded in one specific Bible passage. Recommend at most one book from: "+BOOKS.map(function(b){return b.t}).join("; ")+". Never invent prices or facts about the books. For purchases, point to the cart on this page or WhatsApp.","Question: "+q].join("\n\n"),{modelTier:"quick"}).then(function(r){a.textContent=r.text}).catch(function(){a.innerHTML="<p>"+L(["Samahani, msaidizi hapatikani sasa. Tuma swali lako kwa Mwalimu kupitia WhatsApp.","Sorry, the assistant is unavailable now. Send your question to the Teacher on WhatsApp."])+"</p>"+waQ(q)})}
 if(smp)go();else a.innerHTML="<p>"+L(["Msaidizi wa AI hapatikani sasa. Tuma swali lako kwa Mwalimu kupitia WhatsApp.","The AI assistant is unavailable now. Send your question to the Teacher on WhatsApp."])+"</p>"+waQ(q)});
 
-function all(){tr();mkTr();rNeno();rBlog();rHope();rFaida();rShr();rFour();rPick();rBud();rBooks();rCart();rAgent()}
+function runNufaikaRender(name,fn){
+  try{
+    fn();
+  }catch(e){
+    console.error("NUFAIKA render error ["+name+"]",e);
+    window.__nufaikaRenderErrors=window.__nufaikaRenderErrors||[];
+    window.__nufaikaRenderErrors.push({
+      section:name,
+      message:e&&e.message||String(e)
+    });
+  }
+}
+
+function all(){
+  [
+    ["translations",tr],
+    ["marketplace",mkTr],
+    ["daily-word",rNeno],
+    ["blog",rBlog],
+    ["hope",rHope],
+    ["benefits",rFaida],
+    ["sharing",rShr],
+    ["advice",rFour],
+    ["recommendations",rPick],
+    ["budget",rBud],
+    ["books",rBooks],
+    ["cart",rCart],
+    ["agents",rAgent]
+  ].forEach(function(x){
+    runNufaikaRender(x[0],x[1]);
+  });
+}
 $("lg").addEventListener("click",function(){lang=lang==="sw"?"en":"sw";try{localStorage.setItem("loh_l",lang)}catch(e){}all()});
 window.addEventListener("hashchange",function(){readRef();rCart()});
 $("fab").href=wa("Habari! Nimetoka Nufaika by THE LIGHT OF HOPE. Naomba msaada. / Hello! I am from Nufaika by THE LIGHT OF HOPE and I need help.");$("joinwa").href=wa("Habari, nataka kujiunga na Nufaika (bure). / Hello, I want to join Nufaika (free).");
