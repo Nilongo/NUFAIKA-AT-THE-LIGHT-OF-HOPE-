@@ -512,7 +512,7 @@ h+=ks.length?ks.map(function(k){var g=G[k];return mr(esc(g.s)+" — "+mny(g.n,g.
 function adHtml(){var h='<h3>'+L(["Maombi ya matangazo","Ad requests"])+'</h3>',P=admAr.filter(function(x){return x.status==="pending"});
 h+=P.length?P.map(function(x){return mr(esc(x.company)+" — "+esc(x.title),iv(x.img)+esc(x.pkg)+" · "+esc(x.email||"")+" · "+esc(x.phone||"")+" · "+esc(x.country||"")+"<br>"+esc(x.text||"")+"<br>"+esc(x.link||"")+(x.payref?"<br>🧾 "+esc(x.payref):""),mb("ad_ok",x.id,x._u,"✔ "+L(["Idhinisha","Approve"]))+mb("ad_no",x.id,x._u,L(["Kataa","Reject"]),1))}).join(""):'<p class="m">—</p>';
 h+='<h3>'+L(["Yaliyo hewani","Live ads"])+'</h3>';var V=admAr.filter(function(x){return x.status==="live"});h+=V.length?V.map(function(x){return mr(esc(x.company)+" — "+esc(x.title),esc(x.pkg),mb("ad_rm",x.id,x._u,L(["Ondoa","Remove"]),1))}).join(""):'<p class="m">—</p>';return h}
-$("admin").addEventListener("click",function(e){var t=e.target,a=t.getAttribute&&t.getAttribute("data-a");if(!a||!db||!/^(mk|ad|pm|su)_/.test(a))return;
+$("admin").addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-a]"):e.target,a=t&&t.getAttribute&&t.getAttribute("data-a");if(!a||!/^(mk|ad|pm|su)_/.test(a))return;if(!db){note(L(["Hifadhidata haijaunganishwa. Tafadhali refresh ukurasa na ujaribu tena.","Database is not connected. Refresh the page and try again."]));return}
 var id=t.getAttribute("data-id"),u=t.getAttribute("data-u"),x=admLst.filter(function(i){return i.id===id})[0],s=admSl.filter(function(i){return i.id===id})[0],q=admAr.filter(function(i){return i.id===id})[0],l=s&&admLst.filter(function(i){return i.id===s.lid})[0];
 if(a==="mk_ok"&&x){var ex=admLst.filter(function(i){return i.phone===x.phone&&i.scode})[0],c=ex?ex.scode:"SEL-"+Math.random().toString(36).slice(2,6).toUpperCase();
 Promise.all([upd("listings",u,id,{status:"live",scode:c,rate:ex&&ex.rate!=null?ex.rate:FEE}),db.put("market/"+id,{id:id,title:x.title,desc:x.desc||"",price:x.price,cur:x.cur,cat:x.cat||"",type:x.type,seller:x.name,country:x.country||"",img:x.img||"",ts:Date.now()})]).then(mkAdm)}
@@ -528,7 +528,6 @@ else if(a==="mk_sn"&&s&&l){var f2=Math.round(l.price*s.qty*rt(l)/100);wto(l.phon
 else if(a==="mk_pay"){Promise.all(t.getAttribute("data-ids").split(",").map(function(i){return db.collection("sellerLedger").doc(i).update({status:"paid"})})).then(mkAdm)}
 else if(a==="ad_ok"&&q){Promise.all([upd("adreq",u,id,{status:"live"}),db.put("adslive/"+id,{id:id,company:q.company,title:q.title,text:q.text||"",link:q.link||"",pkg:q.pkg,img:q.img||"",ts:Date.now()})]).then(mkAdm)}
 else if(/^su_/.test(a)){suAct(a,id,u)}
-
 else if(a==="pm_save"){
 var o2={},k2=0,i2,bad=0,btn=t,oldText=btn.textContent;
 for(i2=0;i2<6;i2++){
