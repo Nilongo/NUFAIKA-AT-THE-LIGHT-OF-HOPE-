@@ -416,17 +416,8 @@ btn.disabled=false;
 btn.textContent=L(["Tuma oda","Place order"]);
 });
 });
-
- var c=calc(),id="O"+Date.now().toString(36).toUpperCase(),items=Object.keys(cart).map(function(k){return{id:k,qty:cart[k]}});
-var o={id:id,items:items,total:c.t,discount:c.d,ref:ref,name:n,phone:p,country:$("cc").value.trim(),pay:$("pay").value,payl:$("pay").selectedOptions[0].textContent,lang:lang,status:"pending",ts:Date.now()};
-saveMap("orders",id,o);
-var msg="ORDER "+id+"\n"+items.map(function(i){return byId[i.id].t+" x"+i.qty}).join("\n")+"\nTotal: "+tsh(c.t)+(ref?"\nAgent: "+ref:"")+"\nName: "+n+"\nPhone: "+p+"\nCountry: "+o.country+"\nPay: "+$("pay").selectedOptions[0].textContent;
-$("done").innerHTML='<div class="ok"><strong>'+L(T.ordok)+id+"</strong><br>"+L(T.ordhow)+'<br><br><a class="btn" target="_blank" rel="noopener" href="'+wa(msg)+'">'+L(T.wasend)+"</a>"+payBlock("orders",id)+"</div>";cart={};rCart()});
-
-function rAgent(){$("how").innerHTML=["u1","u2","u3","u4","u5"].map(function(k){var p=L(T[k]).split("|");return "<div><b>"+p[0]+"</b>"+p[1]+"</div>"}).join("");
 $("cb").innerHTML=BOOKS.map(function(b){return '<option value="'+b.id+'">'+esc(b.t)+" ("+tsh(b.p)+")</option>"}).join("");rCom();rDash()}
-function rCom(){var p=byId[$("cb").value].p,n=Math.max(1,parseInt($("qty").value)||1);$("com").innerHTML="<table><tr><td>"+n+" × "+tsh(p)+"</td><td>"+tsh(p*n)+"</td></tr><tr><td>30%</td><td>"+tsh(p*n*.3)+"</td></tr></table>"}
-$("cb").addEventListener("change",rCom);$("qty").addEventListener("input",rCom);
+function rCom(){var p=byId[$("cb").value].p,n=Math.max(1,parseInt($("qty").value)||1);$("com").innerHTML="<table><tr><td>"+n+" × "+tsh(p)+"</td><td>"+tsh(p*n)+"</td></tr><tr><td>30%</td><td>"+tsh(p*n*.3)+"</td></tr></table>"input",rCom);
 $("apply").addEventListener("click",function(){var n=$("an").value.trim(),p=$("ap").value.trim();if(!n||!p){$("apdone").innerHTML='<div class="ok">'+L(T.need)+"</div>";return}
 var id="A"+Date.now().toString(36).toUpperCase();saveMap("agents",id,{id:id,name:n,phone:p,country:$("ac").value.trim(),status:"applied",code:"",ts:Date.now()});
 $("apdone").innerHTML='<div class="ok">'+L(T.apok)+'<br><br><a class="btn" target="_blank" rel="noopener" href="'+wa("AGENT APPLICATION "+id+"\nName: "+n+"\nPhone: "+p+"\nCountry: "+$("ac").value.trim())+'">WhatsApp</a></div>'});
