@@ -370,12 +370,29 @@ function rBooks(){pxBanner();var q=$("q").value.toLowerCase(),lg=$("lang").value
 $("q").addEventListener("input",rBooks);$("lang").addEventListener("change",rBooks);
 $("grid").addEventListener("click",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-add");if(id){cart[id]=(cart[id]||0)+1;rCart();$("cart").scrollIntoView({behavior:"smooth",block:"center"})}});
 function calc(){var s=0;Object.keys(cart).forEach(function(k){s+=byId[k].p*cart[k]});var d=ref?0:Math.round(s*.1);return{s:s,d:d,t:s-d}}
-function rCart(){var k=Object.keys(cart),c=calc();$("co").hidden=!k.length;
-$("cart").innerHTML=k.length?"<table>"+k.map(function(i){return "<tr><td>"+esc(byId[i].t)+" × "+cart[i]+' <a href="#vitabu" data-rm="'+i+'">('+L(T.rm)+")</a></td><td>"+tsh(byId[i].p*cart[i])+"</td></tr>"}).join("")+"<tr><td>"+L(T.sum)+"</td><td>"+tsh(c.s)+"</td></tr>"+(c.d?"<tr><td>"+L(T.disc)+"</td><td>-"+tsh(c.d)+"</td></tr>":"")+"<tr><td><strong>"+L(T.tot)+"</strong></td><td>"+tsh(c.t)+"</td></tr></table>"+(ref?'<p class="m">'+L(T.viaag)+esc(ref)+"</p>":""):L(T.empty);
-$("pay").innerHTML=payMs().map(function(m,i){return '<option value="'+i+'">'+esc(m.l)+"</option>"}).join("")}
-$("cart").addEventListener("click",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-rm");if(id){e.preventDefault();delete cart[id];rCart()}})
 
-$("place").addEventListener("click",function(){
+function rCart(){
+  var k=Object.keys(cart),c=calc();
+  $("co").hidden=!k.length;
+  if(!k.length){
+    $("cart").innerHTML=L(T.empty);
+  }else{
+    var h="<table>";
+    k.forEach(function(i){
+      h+="<tr><td>"+esc(byId[i].t)+" × "+cart[i]+' <a href="#vitabu" data-rm="'+i+'">('+L(T.rm)+")</a></td><td>"+tsh(byId[i].p*cart[i])+"</td></tr>";
+    });
+    h+="<tr><td>"+L(T.sum)+"</td><td>"+tsh(c.s)+"</td></tr>";
+    if(c.d) h+="<tr><td>"+L(T.disc)+"</td><td>-"+tsh(c.d)+"</td></tr>";
+    h+="<tr><td><strong>"+L(T.tot)+"</strong></td><td>"+tsh(c.t)+"</td></tr></table>";
+    if(ref) h+='<p class="m">'+L(T.viaag)+esc(ref)+"</p>";
+    $("cart").innerHTML=h;
+  }
+  $("pay").innerHTML=payMs().map(function(m,i){
+    return '<option value="'+i+'">'+esc(m.l)+"</option>";
+  }).join("");
+}
+
+ $("place").addEventListener("click",function(){
 var n=$("cn").value.trim(),p=$("cp").value.trim(),btn=$("place");
 if(!n||!p){
 $("done").innerHTML='<div class="ok">'+L(T.need)+"</div>";
