@@ -450,7 +450,7 @@ if(!db){$("dash").innerHTML=h+'<p class="m">'+L(T.nodb)+"</p>";return}
 db.collection("ledger").where("ref","==",code).get().then(function(s){var n=0,a=0,p=0;s.docs.forEach(function(d){var x=d.data();n++;if(x.status==="paid")p+=x.commission;else a+=x.commission});
 $("dash").innerHTML=h+"<table><tr><td>"+L(T.dn)+"</td><td>"+n+"</td></tr><tr><td>"+L(T.da)+"</td><td>"+tsh(a)+"</td></tr><tr><td>"+L(T.dp)+"</td><td>"+tsh(p)+'</td></tr></table><br><a class="btn" target="_blank" rel="noopener" href="'+wa("PAYOUT REQUEST\nAgent ID: "+code+"\nAvailable: "+tsh(a))+'">'+L(T.wd)+"</a>"}).catch(function(){$("dash").innerHTML=h})}
 
-function loadCatalog(){db.collection("catalog").get().then(function(s){var m={};BOOKS0.forEach(function(b){m[b.id]=b});HID=[];s.docs.forEach(function(d){var x=d.data();if(x.hidden){HID.push(x);delete m[x.id]}else m[x.id]=x});BOOKS=Object.keys(m).sort().map(function(k){return m[k]});byId={};BOOKS.forEach(function(b){byId[b.id]=b});rBooks();rAgent();rCart();if(isAdmin&&unl)rAdm()}).catch(function(){})}
+function loadCatalog(){db.collection("catalog").get().then(function(s){var m={};BOOKS0.forEach(function(b){m[b.id]=b});HID=[];s.docs.forEach(function(d){var x=d.data();if(x.hidden){HID.push(x);delete m[x.id]}else m[x.id]=x});BOOKS=Object.keys(m).sort().map(function(k){return m[k]});byId={};BOOKS.forEach(function(b){byId[b.id]=b});rBooks();rDash();rCart(); if(isAdmin&&unl)rAdm()}).catch(function(){})}
 var TABS=[["ov","Muhtasari","Overview"],["or","Oda","Orders"],["bk","Vitabu","Books"],["ag","Mawakala","Agents"],["pt","Kamisheni","Payouts"],["ai","Msaidizi AI","AI Assistant"],["ms","Ujumbe","Messages"]],tab="ov",ofil="all",admM=[],admA=[],admL=[],COL=["#7a4a0c","#1f4e79","#2f5d3a","#5b2a6b","#8a1c1c","#1d5c63","#9a5b13","#3b5d1f"];
 function flat(s){var r=[];s.docs.forEach(function(d){var m=d.data().m||{};Object.keys(m).forEach(function(k){var x=m[k];x._u=d.id;r.push(x)})});return r.sort(function(a,b){return b.ts-a.ts}).slice(0,300)}
 function upd(col,u,id,patch){return db.patch(col+"/"+u+"/m/"+id,patch)}
@@ -889,7 +889,7 @@ function all(){
     ["budget",rBud],
     ["books",rBooks],
     ["cart",rCart],
-    ["agents",rAgent]
+  ["agents",rDash]  
   ].forEach(function(x){
     runNufaikaRender(x[0],x[1]);
   });
