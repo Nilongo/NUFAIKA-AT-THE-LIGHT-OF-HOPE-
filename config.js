@@ -19,8 +19,7 @@ var FB_CONFIG = {
 */
 
 var APPCHECK_SITE_KEY =
-  "6LeWHRguAAAAAHD_0XQ1uQIKqd9hcd2ho5hampPh";
-
+  "6LellQ4uAAAAABkhtS3odxlubxzbPmqGuBswOcli";
 var ADMIN_EMAIL = "romanusnillongo21@gmail.com";
 
 var AI_MODEL = "gemini-3.8-flash";
