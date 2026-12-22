@@ -209,7 +209,7 @@ if(core)return core;
 if(!FB_CONFIG.apiKey||!FB_CONFIG.databaseURL){core=Promise.reject(new Error("no-config"));core.catch(function(){});return core}
 core=Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-database.js"),import(B+"firebase-app-check.js")]).then(function(m){
 var app=m[0].initializeApp(FB_CONFIG);
-if(APPCHECK_SITE_KEY){if(/^(localhost|127\.)/.test(location.hostname))self.FIREBASE_APPCHECK_DEBUG_TOKEN=true;m[3].initializeAppCheck(app,{provider:new m[3].ReCaptchaV3Provider(APPCHECK_SITE_KEY),isTokenAutoRefreshEnabled:true})}
+if(APPCHECK_SITE_KEY){if(/^(localhost|127\.)/.test(location.hostname))self.FIREBASE_APPCHECK_DEBUG_TOKEN=true;m[3].initializeAppCheck(app,{provider:new m[3].ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY) ,isTokenAutoRefreshEnabled:true})}
 return{m:m,app:app,auth:m[1].getAuth(app),rdb:m[2].getDatabase(app)}});
 return core}
 function anon(c){return c.auth.authStateReady().then(function(){if(c.auth.currentUser)return c.auth.currentUser;var e=new Error("auth-required");e.code="auth-required";throw e})}
