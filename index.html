@@ -227,7 +227,7 @@ watch:function(col,cb,f,v){var q=f?D.query(r(col),D.orderByChild(f),D.equalTo(v)
 isAdmin:function(uid){return D.get(r("admins/"+uid)).then(function(s){return s.val()===true})}}}
 function mksample(c){return import(B+"firebase-ai.js").then(function(A){
 var ai=A.getAI(c.app,{backend:new A.GoogleAIBackend()});
-return function(p){var cfg={maxOutputTokens:1200};p isif(/ONLY with JSON/.test(p))cfg.responseMimeType="application/json";
+return function(p){var cfg={maxOutputTokens:1200};if(/ONLY with JSON/.test(p))cfg.responseMimeType="application/json";
 var m=A.getGenerativeModel(ai,{model:AI_MODEL,generationConfig:cfg});
 return m.generateContent(p).then(function(r){return{text:r.response.text()}})}})}
 window.claude={
