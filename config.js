@@ -24,4 +24,4 @@ var ADMIN_EMAIL = "romanusnillongo21@gmail.com";
 
 var AI_MODEL = "gemini-3.8-flash";
 
-var FB_VER = "12.6.0";
+var FB_VER = "12.16.0";
