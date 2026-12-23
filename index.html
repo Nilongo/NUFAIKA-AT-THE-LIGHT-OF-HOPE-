@@ -227,7 +227,7 @@ watch:function(col,cb,f,v){var q=f?D.query(r(col),D.orderByChild(f),D.equalTo(v)
 isAdmin:function(uid){return D.get(r("admins/"+uid)).then(function(s){return s.val()===true})}}}
 function mksample(c){return import(B+"firebase-ai.js").then(function(A){
 var ai=A.getAI(c.app,{backend:new A.GoogleAIBackend()});
-return function(p){var cfg={temperature:.6,maxOutputTokens:1200};if(/ONLY with JSON/.test(p))cfg.responseMimeType="application/json";
+return function(p){var cfg={maxOutputTokens:1200};p isif(/ONLY with JSON/.test(p))cfg.responseMimeType="application/json";
 var m=A.getGenerativeModel(ai,{model:AI_MODEL,generationConfig:cfg});
 return m.generateContent(p).then(function(r){return{text:r.response.text()}})}})}
 window.claude={
@@ -913,7 +913,15 @@ $("share").addEventListener("click",function(){var u=SHARE_URL,t="Nufaika na THE
 all();
 if(window.claude&&claude.use){
 claude.use("db").then(function(d){db=d;loadCatalog();if(uid){rDash();db.isAdmin(uid).then(function(ok){isAdmin=!!ok;if(isAdmin){$("admin").hidden=false;$("navadm").hidden=false;}}).catch(function(e){console.error("Admin role check failed",e)})}}).catch(function(e){console.error("NUFAIKA database initialization failed",e)});
-claude.use("sample").then(function(s){smp=s}).catch(guestAI)}else guestAI()
+claude.use("sample").then(function(s){
+  smp=s;
+  console.log("NUFAIKA AI initialized successfully");
+}).catch(function(e){
+  console.error("NUFAIKA AI initialization failed",e);
+  window.__nufaikaAIError=e;
+  guestAI();
+})
+ 
 </script>
 <script>
 (function(){
